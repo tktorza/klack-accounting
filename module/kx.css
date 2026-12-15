@@ -1,0 +1,121 @@
+.kx{--g:#104d3c;--g2:#22845e;--ink:#102f28;--mut:#50655d;--line:#dcdccf;margin:0;min-width:0;text-align:left;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.kx *{box-sizing:border-box}
+.kx [hidden]{display:none!important}
+.kx figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:12px}
+
+/* step pills, outside the stage */
+.kx-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kx-steps button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 6px 12px;border-radius:8px;font-size:15px;font-weight:600;color:#6b7b72;position:relative;overflow:hidden;background:#ffffffa8;border:1px solid #d6ddd3}
+.kx-steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;background:#e3ebe3;color:var(--g)}
+.kx-steps li.on button{color:var(--ink);border-color:var(--g);background:#fff}
+.kx-steps li.on b{background:var(--g);color:#fff}
+.kx-steps li.done b{background:var(--g2);color:#fff}
+.kx-steps button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--g2);transform:scaleX(0);transform-origin:left}
+.kx-steps li.on button:after{animation:kx-bar var(--d,3s) linear both}
+.kx-steps button:focus-visible{outline:3px solid #1783be;outline-offset:2px}
+@keyframes kx-bar{to{transform:scaleX(1)}}
+
+/* stage */
+.kx-stage{position:relative;height:560px}
+.kx-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.kx-run.kx-scene{animation:kx-fade .35s ease both}
+.kx-card{width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -26px #0c362c66;padding:16px 18px}
+.kx-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kx-doc{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 16px 34px -18px #0b2a2288}
+.kx-doc img{display:block;width:100%;height:auto}
+
+/* 1 upload */
+.kx-drop{position:absolute;inset:0;border:2px dashed #b9c6bb;border-radius:16px;background:#f6f8f2c0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}
+.kx-drop span{font-size:15px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:10px}
+.kx-drop i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e3ebe3;color:var(--g)}
+.kx-drop-done{display:none!important;color:var(--g)!important}
+.kx-paper{position:relative;width:auto;height:430px;max-width:80%;object-fit:contain;margin-bottom:40px;border-radius:4px;box-shadow:0 26px 50px -22px #0b2a22a0;transform:rotate(-3deg)}
+.kx-run .kx-paper{animation:kx-drop 1.5s cubic-bezier(.2,.8,.25,1) both}
+.kx-run .kx-drop{animation:kx-target 1.5s ease both}
+.kx-landed .kx-drop{border-color:var(--g2);background:#e9f3ea}
+.kx-landed .kx-drop-label{display:none!important}
+.kx-landed .kx-drop-done{display:flex!important;animation:kx-fade .3s both}
+@keyframes kx-drop{0%{transform:translate(45%,-60%) rotate(16deg) scale(1.08);opacity:0}25%{opacity:1}70%{transform:translate(0,6px) rotate(-4deg) scale(1)}100%{transform:rotate(-3deg)}}
+@keyframes kx-target{0%,50%{border-color:#b9c6bb}80%{border-color:var(--g2);background:#eef6ee}}
+
+/* 2 analyze */
+.kx-analyze .kx-doc{width:min(62%,300px)}
+.kx-beam{position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(180deg,#22845e00,#22845e30 70%,#22845e90);border-bottom:2px solid var(--g2);opacity:0}
+.kx-run .kx-beam{animation:kx-beam 1.9s .2s ease-in-out both}
+@keyframes kx-beam{0%{opacity:0;transform:translateY(-60px)}10%,88%{opacity:1}100%{opacity:0;transform:translateY(360px)}}
+.kx-tag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;white-space:nowrap}
+.kx-tag .t2{display:none}
+.kx-read .kx-tag{background:var(--g2)}
+.kx-read .kx-tag .t1{display:none}
+.kx-read .kx-tag .t2{display:inline}
+.kx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kx-nums span{display:block;font-size:12px;color:var(--mut)}
+.kx-nums b{font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kx-ok{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--g);font-weight:600;font-size:14px}
+.kx-run .kx-numbers{animation:kx-up .45s 1.2s both}
+.kx-run .kx-ok{animation:kx-fade .4s 2.5s both}
+
+/* 3 decide */
+.kx-decide{justify-content:center}
+.kx-pair{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.kx-pair.kx-b{display:none}
+.kx-second .kx-a{display:none}
+.kx-second .kx-b{display:flex;animation:kx-fade .35s both}
+.kx-check{width:100%}
+.kx-mark{position:absolute;left:16%;top:29%;width:54%;height:16%;border-radius:3px;background:#ffd84a6b;mix-blend-mode:multiply;transform:rotate(-2deg) scaleX(0);transform-origin:left center}
+.kx-b .kx-mark{top:27%}
+.kx-run .kx-a .kx-mark,.kx-second .kx-b .kx-mark{animation:kx-mark .5s .45s ease both}
+@keyframes kx-mark{to{transform:rotate(-2deg) scaleX(1)}}
+.kx-head b{font-size:19px;font-weight:600}
+.kx-sub{margin:2px 0 10px;font-size:13px;color:var(--mut)}
+.kx-opt{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-top:6px;font-size:15px}
+.kx-opt small{font-size:13px;color:var(--mut)}
+.kx-run .kx-a .kx-win,.kx-second .kx-b .kx-win{animation:kx-pick .5s 1.4s both}
+@keyframes kx-pick{to{background:#e2efe3;border-color:var(--g2);box-shadow:inset 4px 0 var(--g);font-weight:600}}
+.kx-run .kx-a .kx-card,.kx-second .kx-b .kx-card{animation:kx-up .4s .6s both}
+
+/* 4 write */
+.kx-qb{padding:0;overflow:hidden}
+.kx-qbhead{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kx-qbhead b{font-size:16px}
+.kx-qbhead span{font-size:13px;opacity:.8}
+.kx-line,.kx-total{padding:15px 18px;border-bottom:1px solid var(--line);font-size:16px}
+.kx-total{background:#eef4ec;font-weight:600}
+.kx-run .kx-line{animation:kx-slide .45s both}
+.kx-run .kx-line:nth-of-type(2){animation-delay:.25s}
+.kx-run .kx-line:nth-of-type(3){animation-delay:.5s}
+.kx-run .kx-line:nth-of-type(4){animation-delay:.75s}
+.kx-run .kx-total{animation:kx-fade .4s 1.05s both}
+.kx-btn{margin:16px 18px 18px;border-radius:8px;background:var(--g);color:#fff;text-align:center;font-weight:600;padding:13px;font-size:15px}
+.kx-btn .b{display:none}
+.kx-written .kx-btn{background:var(--g2);animation:kx-pop .35s both}
+.kx-written .kx-btn .a{display:none}
+.kx-written .kx-btn .b{display:inline}
+@keyframes kx-slide{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes kx-pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:none}}
+@keyframes kx-fade{from{opacity:0}to{opacity:1}}
+@keyframes kx-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* workflow guide: 4 steps */
+.kx-guide button{cursor:pointer}
+
+@media(max-width:830px){
+  .kx-stage{height:520px}
+  .kx-paper{height:380px}
+}
+@media(max-width:510px){
+  .kx-steps{gap:5px}
+  .kx-steps button{font-size:13px;gap:5px;padding:8px 2px 10px}
+  .kx-steps b{width:18px;height:18px;font-size:11px}
+  .kx-stage{height:470px}
+  .kx-paper{height:320px;margin-bottom:46px}
+  .kx-nums b{font-size:17px}
+  .kx-head b{font-size:16px}
+  .kx-line,.kx-total{padding:12px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.kx *{animation-duration:.01s!important;animation-delay:0s!important}}
+.kx-stage{overflow:hidden;border-radius:16px}
+.kx .kx-paper{height:400px;width:auto;max-width:78%;margin-bottom:46px}
+.kx .kx-doc img{width:100%;height:auto;max-width:none}
+@media(max-width:830px){.kx .kx-paper{height:360px}}
+@media(max-width:510px){.kx .kx-paper{height:300px}}

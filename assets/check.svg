@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 640 235" role="img" aria-label="Sample check 1048, April 16, 2026, Demo Supply, $248.50, memo Paper. Void.">
+ <defs>
+  <pattern id="wave" width="60" height="7" patternUnits="userSpaceOnUse">
+   <path d="M-30 3Q-15 -3 0 3T30 3T60 3T90 3 M-30 3Q-15 9 0 3T30 3T60 3T90 3" fill="none" stroke="#6e9db4" stroke-width=".65" opacity=".35"/>
+  </pattern>
+  <linearGradient id="paper" x2=".25" y2="1"><stop stop-color="#d4e6ed"/><stop offset=".6" stop-color="#f0f5f4"/><stop offset="1" stop-color="#d6e7eb"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path d="M0 0h640v235H0z" fill="url(#paper)"/>
+ <path d="M0 0h640v235H0z" fill="url(#wave)"/>
+ <rect x="6" y="6" width="628" height="223" rx="2" stroke="#507d8a" stroke-width="2" fill="none"/>
+ <rect x="10" y="10" width="620" height="215" stroke="#507d8a" fill="none"/>
+ <g fill="#243f4c" font-family="Arial,sans-serif" font-size="11">
+ <text x="29" y="40" font-family="Georgia,serif" font-size="20" font-weight="bold">Sample Company</text>
+ <text x="29" y="56" letter-spacing="1.7" font-size="9">DEMO ACCOUNT · VOID</text>
+ <text x="611" y="37" font-size="20" font-weight="bold" text-anchor="end">1048</text>
+ <text x="397" y="59">DATE</text>
+ <text x="29" y="91">PAY TO THE</text><text x="29" y="104">ORDER OF</text>
+ <text x="476" y="101" font-size="23">$</text><text x="558" y="146">DOLLARS</text>
+ <text x="30" y="194">MEMO</text>
+ <g stroke="#4c6673" stroke-width="1"><path d="M435 62H610M105 106H464M28 149H550M73 196H295M343 196H607"/><rect x="495" y="74" width="114" height="36" fill="#f8faf9"/></g>
+ </g>
+ <g fill="#33608c" opacity=".1" font-family="Arial,sans-serif" font-size="64" font-weight="bold" letter-spacing="8"><text transform="translate(224 171) rotate(-22)">VOID</text></g>
+ <g fill="none" stroke="#183e79" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Payee -->
+ <g transform="translate(125 72) skewX(-14) rotate(-2)">
+ <path d="M5 29Q8 18 8 2M0 9C-7 -4 41 -11 35 11S0 36 0 28Q0 24 13 26M34 26Q54 18 46 15C37 12 31 39 54 25L59 15L57 29Q67 5 68 27Q79 7 79 24T93 21C102 5 80 19 91 28Q100 31 101 16Q99 22 113 18"/>
+ <path d="M153 5C169 -12 110 2 135 12S154 31 128 31Q116 30 127 25M163 14C151 42 175 22 175 14Q166 41 186 21M187 14L181 44Q180 10 195 15T186 28L205 21M207 14L202 45Q203 13 216 15T206 28Q225 27 230 4T224 21Q221 40 241 15C232 43 256 20 254 15Q245 55 234 44Q228 36 270 25"/>
+ </g>
+ <!-- Date and numerals -->
+ <path stroke-width="2.1" d="M462 39L449 51L466 50M461 44L458 58M480 36L468 62M484 45L491 40L486 57M510 38C489 48 496 63 505 55S504 43 498 50M525 38L512 61M527 45C535 32 546 40 527 56L541 55M561 36C538 49 546 62 555 54S552 43 548 50"/>
+ <path d="M505 87C514 74 528 80 504 101L522 100M540 79L525 94L542 92M537 85L534 103M556 90C542 84 563 75 562 83S544 93 548 100S571 98 556 90M567 99l-1 2M587 80L576 81L573 90C596 83 581 107 571 100M602 81C591 77 583 109 597 99Q605 91 602 81"/>
+ <!-- Written amount -->
+ <g transform="translate(54 140) skewX(-18)" stroke-width="2.2">
+ <path d="M-3 -20L24 -23M12 -21L9 2M22 -11Q18 14 30 -8Q28 10 43 -9C51 -14 35 4 47 1Q54 0 51 -11L63 -9M71 -22L69 0Q78 -17 80 -4T94 -10C88 6 101 1 102 -11L103 1L111 -9L112 1C120 -20 119 12 130 -8Q142 -16 136 -8T128 -2Q141 10 143 -21L141 1Q149 2 150 -10L152 0Q153 -9 162 -9Q160 4 170 -6T169 -11Q156 7 180 -2Q181 -15 190 -8C173 9 193 1 195 -22Q189 7 204 -2"/>
+ <path d="M217 11Q211 -21 222 -21Q231 -16 208 -10H227Q216 3 226 1Q233 0 232 -10L240 -8L238 1L242 -8L251 -11M258 -18Q251 14 269 -5M251 -10L266 -11M271 -10C265 9 282 -7 282 -11C277 17 260 17 280 1L296 -8Q296 3 307 -7T301 -10Q288 8 313 -2L316 -10L315 0M319 -20l1 -1M336 -9C318 -16 324 13 337 -8L337 7Q336 15 327 10Q325 6 345 -3L348 -21L346 0Q354 -17 356 -4T370 -8L372 -19Q362 8 384 -3M365 -11L381 -12"/>
+ <path d="M424 -20H415L414 -12Q430 -16 419 -3L409 -1M438 -20C428 -26 423 8 435 -5Q441 -13 438 -20M453 -24L444 3M456 -15L462 -20L460 0M477 -20C466 -21 464 8 475 -4Q481 -11 477 -20M494 -20C483 -19 482 7 492 -4Q498 -12 494 -20"/>
+ </g>
+ <path d="M91 191L99 168M89 174C123 156 121 184 99 182M130 179C116 174 110 199 127 185L131 178Q124 200 142 181L135 203Q139 174 151 179T142 190Q154 191 165 181C165 169 143 201 173 185L177 177L175 189L183 177L196 180M374 192Q441 145 415 180T453 167Q438 198 471 176T471 188Q493 171 499 178T558 173"/>
+ </g>
+ <path d="M0 0h640v235H0z" opacity=".12" filter="url(#grain)"/>
+</svg>

@@ -1,220 +1,339 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Klack Accounting AI</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="For US accounting firms: before you hire for busy season, automate the repetitive part of the role. AI workflows in your current tools, set up in two weeks at a fixed price.">
-<meta property="og:title" content="Klack, AI workflows for accounting firms">
-<meta property="og:description" content="Before you hire for busy season, automate the work. Set up in two weeks, fixed price.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://accounting.klack.io/">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
-<style>
-/* VOICE work, a sober B2B landing page for accounting firm partners
-   IDEA the job posting they just published, line by line, showing which tasks AI takes over
-   PICTURE a large "open role" card: Staff Accountant, each duty tagged Automated, Drafted for review, or Stays with your team
-   COLOUR Klack blue #1F4FD8 on white, ink #0F1A2B, a green tag for automated, amber for review
-   TYPE Bricolage Grotesque (Klack brand) + Inter
-   LAYOUT laptop: title and offer left, job card right; phone: title, card, button */
-:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0B111C);--soft:light-dark(#F1F4FA,#121A28);--ink:light-dark(#0F1A2B,#E8EDF5);--muted:light-dark(#4F5D72,#9AA6B8);--line:light-dark(#D8DEE7,#243044);--accent:light-dark(#1F4FD8,#7C9BFF);--on:light-dark(#FFFFFF,#0B111C);--ok:light-dark(#0E7A4F,#4FD69C);--okbg:light-dark(#E3F5EC,#10291F);--rev:light-dark(#9A5B00,#F5B651);--revbg:light-dark(#FFF1DB,#2E220F);--keep:light-dark(#4F5D72,#9AA6B8);--keepbg:light-dark(#EEF1F5,#1A2333)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;margin:0;line-height:1.08;letter-spacing:-.02em}
-a{color:var(--accent)}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line)}
-.logo{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;font-size:15px}
-.links a{color:var(--ink);text-decoration:none}
-.links a:hover{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-.links .btn{min-height:40px;padding:8px 14px;color:var(--on)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,56px)}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);margin:18px 0 26px;max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:15px;color:var(--muted)}
-.facts b{color:var(--ink)}
-.job{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
-.jobhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.jobhead h2{font-size:clamp(22px,2.4vw,28px)}
-.jobhead p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.open{font-size:13px;font-weight:600;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.duties{list-style:none;margin:0;padding:0}
-.duties li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.duties li:last-child{border-bottom:0}
-.tag{font-size:13px;font-weight:600;border-radius:6px;padding:4px 9px;white-space:nowrap}
-.t-ok{color:var(--ok);background:var(--okbg)}
-.t-rev{color:var(--rev);background:var(--revbg)}
-.t-keep{color:var(--keep);background:var(--keepbg)}
-.jobfoot{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.jobfoot b{color:var(--ink)}
-.alt{background:var(--soft)}
-.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 48px;margin-bottom:32px;align-items:end}
-.sechead h2{font-size:clamp(28px,3.4vw,40px)}
-.sechead p{margin:0;color:var(--muted);font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{font-size:20px;margin-bottom:8px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
-.steps li{border-top:3px solid var(--accent);padding-top:16px}
-.when{font-weight:600;color:var(--accent);font-size:15px}
-.steps h3{font-size:20px;margin:6px 0 8px}
-.steps p{margin:0;color:var(--muted);font-size:15px}
-.terms{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
-.terms span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;background:var(--bg)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.about h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:16px}
-.about p{margin:0 0 14px}
-.proof{display:grid;gap:14px;align-content:start}
-.proof .card b{display:block;font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:19px;margin-bottom:4px;color:var(--ink)}
-blockquote{margin:0;padding:22px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 14px 14px 0}
-blockquote p{margin:0 0 10px;font-size:16px}
-blockquote cite{font-style:normal;font-size:14px;color:var(--muted)}
-blockquote .pull{font-family:"Bricolage Grotesque",Arial,sans-serif;font-size:22px;line-height:1.2;font-weight:700}
-blockquote .full{font-size:14px;color:var(--muted)}
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:outside}
-details p{margin:10px 0 0;color:var(--muted)}
-.close{background:var(--accent);color:var(--on)}
-.close .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.close h2{font-size:clamp(28px,3.6vw,42px);max-width:16em}
-.close p{margin:10px 0 0;opacity:.9}
-.close .btn{background:var(--on);color:var(--accent)}
-footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-@media(max-width:900px){.hero,.sechead,.about{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.faq{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grid,.steps{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}.duties li{font-size:14px}}
-</style>
-</head><body>
-
-<nav>
-  <a class="logo" href="#top">klack<span>.</span></a>
-  <div class="links">
-    <a href="#what">What we automate</a>
-    <a href="#how">How it works</a>
-    <a href="#about">About</a>
-    <a class="btn" href="https://calendar.app.google/foh4vzQRrdMpk8wx8">Book 15 minutes</a>
-  </div>
-</nav>
-
-<header class="band" id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Before you hire for busy season, automate the work.</h1>
-      <p class="lead">For accounting and CPA firms. We take the repetitive part of an open role and hand it to AI workflows that run inside the tools you already use. Your team keeps the judgment, the review and the clients.</p>
-      <div class="cta">
-        <a class="btn" href="https://calendar.app.google/foh4vzQRrdMpk8wx8">Book a 15-minute call</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <div class="facts"><span><b>2 weeks</b> to set up</span><span><b>Fixed price</b>, agreed upfront</span><span><b>NDA</b> before we see anything</span></div>
-    </div>
-    <div class="job" aria-label="Example: a Staff Accountant job posting, task by task">
-      <div class="jobhead">
-        <div><h2>Staff Accountant</h2><p>Your open role, task by task</p></div>
-        <span class="open">Hiring now</span>
-      </div>
-      <ul class="duties">
-        <li><span>Collect and sort client documents</span><span class="tag t-ok">Automated</span></li>
-        <li><span>Enter data from statements, receipts and invoices</span><span class="tag t-ok">Automated</span></li>
-        <li><span>Chase clients for missing documents</span><span class="tag t-ok">Automated</span></li>
-        <li><span>Bank and card reconciliations</span><span class="tag t-rev">Drafted, you review</span></li>
-        <li><span>Prepare workpapers and checklists</span><span class="tag t-rev">Drafted, you review</span></li>
-        <li><span>Judgment calls, review, client advice</span><span class="tag t-keep">Stays with your team</span></li>
-      </ul>
-      <div class="jobfoot"><span>The result: <b>your current team handles more returns</b></span><span>Example role, adapted to yours</span></div>
-    </div>
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Klack for accounting firms: bank statements and handwritten checks</title>
+  <meta name="description" content="Review scanned bank statements and handwritten checks against each client’s posting history before writing to QuickBooks Desktop. Book a 20-minute demo of Klack.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="module/klack.css">
+  <link rel="stylesheet" href="module/kx.css">
+  <script src="module/kx.js" defer></script>
+  <link rel="stylesheet" href="module/kh.css">
+  <link rel="stylesheet" href="module/kv2.css">
+  <link rel="stylesheet" href="module/kd.css">
+  <link rel="stylesheet" href="module/kq.css">
+  <script src="module/kh.js" defer></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a href="#top"><img src="assets/logo-light.svg" alt="Klack" width="114" height="38"></a>
+    <nav aria-label="Main"><a href="#workflow">How it works</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <div class="hdr-right"><a class="hdr-call" href="tel:+13472429869">+1 (347) 242-9869</a>
+    <a class="button small" href="https://calendar.app.google/foh4vzQRrdMpk8wx8" target="_blank" rel="noopener">Book a 20-minute demo <span aria-hidden="true">↗</span></a></div>
   </div>
 </header>
-
-<section class="band alt" id="what">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>What we automate</h2>
-      <p>The work that fills a junior hire's week in January, and that nobody went to school to do.</p>
+<main id="main">
+<!-- KLACK INTRO -->
+<section class="kl kl-hero" data-kl-intro>
+  <div class="kl-wrap kl-grid">
+    <div class="kl-pitch">
+      <div class="kl-kicker">For accounting firms on QuickBooks Desktop</div>
+      <h1>Stop retyping<br> bank statements<br> <em>and checks.</em></h1>
+      <p>Drop in a scan or a phone photo. Compare each check with the client’s history before posting to QuickBooks® Desktop.</p>
+      <div class="kl-ctas"><a class="kl-primary" href="https://calendar.app.google/foh4vzQRrdMpk8wx8" target="_blank" rel="noopener" data-kl-book>Book a 20-minute demo <span aria-hidden="true">↗</span></a>
+      <a class="kl-call" href="tel:+13472429869">Call +1 (347) 242-9869</a></div>
+      <small>Works with QuickBooks Desktop on Windows</small>
     </div>
-    <div class="grid">
-      <div class="card"><h3>Document intake</h3><p>Client files arrive by email or portal, get read, renamed, sorted into the right folder and logged, without anyone touching them.</p></div>
-      <div class="card"><h3>Data entry</h3><p>Figures from statements, receipts, 1099s and invoices are extracted and pushed into your spreadsheets or accounting software.</p></div>
-      <div class="card"><h3>Missing documents</h3><p>Clients get polite, specific reminders for what is still missing, and your team sees one live list of who owes what.</p></div>
-      <div class="card"><h3>Reconciliations</h3><p>Transactions are matched and flagged. A person reviews the exceptions instead of ticking every line.</p></div>
-      <div class="card"><h3>Workpaper prep</h3><p>Checklists, tie-outs and first drafts of workpapers are prepared, ready for a staff accountant or manager to review.</p></div>
-      <div class="card"><h3>Internal reporting</h3><p>Status of every engagement, deadlines and bottlenecks, updated on its own instead of in a Friday spreadsheet.</p></div>
-    </div>
+    <figure class="kx" data-kx aria-label="Illustrative demo: from a paper statement to QuickBooks Desktop entries">
+      <ol class="kx-steps">
+        <li data-s="0"><button type="button"><b>1</b>Upload</button></li>
+        <li data-s="1"><button type="button"><b>2</b>Analyze</button></li>
+        <li data-s="2"><button type="button"><b>3</b>Decide</button></li>
+        <li data-s="3"><button type="button"><b>4</b>Write</button></li>
+      </ol>
+      <div class="kx-stage">
+        <div class="kx-scene kx-upload" data-scene="0">
+          <div class="kx-drop"><span class="kx-drop-label"><i aria-hidden="true">↑</i>Drop a scan or a phone photo</span><span class="kx-drop-done">✓ April statement uploaded</span></div>
+          <img class="kx-paper" src="webp/bank-statement-photo.webp" width="844" height="1014" alt="Paper bank statement for April 2026, photographed on a desk">
+        </div>
+        <div class="kx-scene kx-analyze" data-scene="1" hidden>
+          <div class="kx-doc"><img src="webp/bank-statement-photo.webp" width="844" height="1014" alt=""><i class="kx-beam"></i><span class="kx-tag"><span class="t1">Analyzing…</span><span class="t2">✓ 5 transactions read</span></span></div>
+          <div class="kx-card kx-numbers">
+            <div class="kx-nums">
+              <div><span>Opening</span><b data-count="8920.40">$8,920.40</b></div>
+              <div><span>Closing</span><b data-count="10517.50">$10,517.50</b></div>
+              <div><span>Transactions</span><b data-count="5" data-int>5</b></div>
+            </div>
+            <p class="kx-ok">✓ Balances match the bank statement</p>
+          </div>
+        </div>
+        <div class="kx-scene kx-decide" data-scene="2" hidden>
+          <div class="kx-pair kx-a">
+            <div class="kx-doc kx-check"><img src="webp/check.webp" width="818" height="358" alt="Handwritten check 1048 to Fox &amp; Quill Press for $248.50, memo Paper"><i class="kx-mark"></i></div>
+            <div class="kx-card">
+              <div class="kx-row kx-head"><b>Fox &amp; Quill Press</b><b>$248.50</b></div>
+              <p class="kx-sub">This client’s history in 2025</p>
+              <div class="kx-opt kx-win"><span>Office Supplies</span><small>24×</small></div>
+              <div class="kx-opt"><span>Equipment Rental</span><small>1×</small></div>
+            </div>
+          </div>
+          <div class="kx-pair kx-b">
+            <div class="kx-doc kx-check"><img src="webp/check-new-payee.webp" width="816" height="354" alt="Handwritten check 1047 to Birch &amp; Pine Repairs for $142.40, memo Repairs"><i class="kx-mark"></i></div>
+            <div class="kx-card">
+              <div class="kx-row kx-head"><b>Birch &amp; Pine Repairs</b><b>$142.40</b></div>
+              <p class="kx-sub">New payee · suggested from the memo “Repairs”</p>
+              <div class="kx-opt kx-win"><span>Repairs &amp; Maintenance</span><small>Suggested</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="kx-scene kx-write" data-scene="3" hidden>
+          <div class="kx-card kx-qb">
+            <div class="kx-qbhead"><b>QuickBooks Desktop</b><span>Juniper &amp; Rye Bakehouse · April 2026</span></div>
+            <div class="kx-row kx-line"><span>Office Supplies</span><b>$248.50</b></div>
+            <div class="kx-row kx-line"><span>Repairs &amp; Maintenance</span><b>$142.40</b></div>
+            <div class="kx-row kx-line"><span>Bank Service Charges</span><b>$12.00</b></div>
+            <div class="kx-row kx-total"><span>3 entries</span><b>$402.90</b></div>
+            <div class="kx-btn"><span class="a">Write 3 entries</span><span class="b">✓ Written to QuickBooks</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Illustrative demo · Sample documents</figcaption>
+    </figure>
   </div>
 </section>
+<!-- END KLACK INTRO -->
+<!-- KLACK WORKFLOW -->
 
-<section class="band" id="how">
-  <div class="wrap">
-    <div class="sechead">
-      <h2>How it works</h2>
-      <p>One open role, one fixed scope, two weeks. You see it running on your own files before you decide anything else.</p>
+<section class="kl kl-workflow kw" id="workflow" aria-label="How Klack works">
+  <div class="kl-wrap">
+    <div class="kw-head">
+      <div class="kl-kicker">How it works</div>
+      <h2>It works inside QuickBooks. You barely see it.</h2>
     </div>
-    <ol class="steps">
-      <li><span class="when">Day 0</span><h3>15-minute call</h3><p>You tell us which role you are hiring for and where the hours go. We tell you honestly what can be automated and what cannot.</p></li>
-      <li><span class="when">Days 1 to 2</span><h3>Map the work</h3><p>We sit with the person doing the tasks today and list every step, tool and file. You get a fixed price for the build.</p></li>
-      <li><span class="when">Week 1</span><h3>Build</h3><p>We set up the workflows inside your existing tools, on a sample of real files, with your team in the loop.</p></li>
-      <li><span class="when">Week 2</span><h3>Run and hand over</h3><p>The workflows run alongside your team, we adjust, then hand over with a short guide. Then you decide on the hire.</p></li>
+    <figure class="kh kq kw2" data-kh data-d="[7800,5600,5600,4000]" aria-label="Illustrative animation on a Windows PC: install Klack from the desktop, it connects to QuickBooks Desktop, learns in the background from the system tray, processes a check and writes the entry into QuickBooks">
+      <div class="kh-stage">
+        <svg class="kq-svg" viewBox="0 0 600 470" role="img" aria-hidden="true">
+          <defs>
+            <filter id="kw-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b1f1a" flood-opacity=".28"/></filter>
+            <linearGradient id="kw-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3f3"/><stop offset=".55" stop-color="#dbe9e4"/><stop offset="1" stop-color="#b9d6cb"/></linearGradient>
+          </defs>
+          <!-- PC monitor -->
+          <rect x="40" y="10" width="520" height="390" rx="10" fill="#202426"/>
+          <rect x="52" y="22" width="496" height="366" fill="url(#kw-wall)"/>
+          <path d="M272 400h56l10 42h-76z" fill="#c4ccc1"/><rect x="226" y="442" width="148" height="10" rx="3" fill="#c4ccc1"/>
+
+          <!-- desktop: Klack installer icon -->
+          <g class="kw-dicon">
+            <rect x="276" y="150" width="48" height="48" rx="6" fill="#104d3c"/><g transform="translate(282.7 156.7) scale(0.864)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/><path fill="#fcfbf6" d="M12 13h9v4h-9z"/><path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g>
+            <text x="300" y="216" text-anchor="middle" class="kq-t kw-dl">Klack Setup</text>
+          </g>
+          <circle class="kw-rip r1" cx="300" cy="174" r="18"/><circle class="kw-rip r2" cx="300" cy="174" r="18"/>
+
+          <!-- QuickBooks Desktop, maximized -->
+          <g class="kq-qbo"><g class="kq-qb">
+            <rect x="52" y="22" width="496" height="338" fill="#fff"/>
+            <rect x="52" y="22" width="496" height="28" fill="#f3f3f3"/>
+            <g transform="translate(62 29)" fill="none" stroke="#2b3a34" stroke-width="1.3"><rect width="10" height="13" rx="1"/><path d="M3 4h4M3 7h4M3 10h3"/></g>
+            <text x="80" y="40" class="kq-t kw-tt">Juniper &amp; Rye Bakehouse - QuickBooks Desktop</text>
+            <g class="kw-ctl" stroke="#3b4540" stroke-width="1.2" fill="none"><path d="M470 36h10"/><rect x="497" y="31" width="9" height="9"/><path d="M524 31l9 9M533 31l-9 9"/></g>
+            <rect x="52" y="50" width="496" height="22" fill="#fafafa"/><line x1="52" y1="72" x2="548" y2="72" stroke="#e2e2e2"/>
+            <text x="62" y="65" class="kq-t kw-menu">File   Edit   View   Lists   Company   Customers   Vendors   Banking   Reports   Window   Help</text>
+            <text x="66" y="98" class="kq-t kq-h">Operating Checking</text><text x="534" y="98" text-anchor="end" class="kq-t kw-reg">Bank register</text>
+            <g class="kq-t kq-th"><text x="66" y="122">Date</text><text x="108" y="122">Num</text><text x="152" y="122">Payee</text><text x="264" y="122">Account</text><text x="462" y="122" text-anchor="end">Payment</text><text x="534" y="122" text-anchor="end">Balance</text></g>
+            <line x1="62" y1="128" x2="538" y2="128" stroke="#dcdcdc"/>
+            <g class="kq-r r1"><rect x="60" y="132" width="480" height="24"/><g class="kq-t kq-tr"><text x="66" y="149">04/02</text><text x="108" y="149">1044</text><text x="152" y="149">Fox &amp; Quill Press</text><text x="264" y="149">Office Supplies</text><text x="462" y="149" text-anchor="end">96.00</text><text x="534" y="149" text-anchor="end">10,824.40</text></g></g>
+            <g class="kq-r r2"><rect x="60" y="158" width="480" height="24"/><g class="kq-t kq-tr"><text x="66" y="175">04/03</text><text x="108" y="175">1045</text><text x="152" y="175">Harbor Tools</text><text x="264" y="175">Shop Supplies</text><text x="462" y="175" text-anchor="end">108.00</text><text x="534" y="175" text-anchor="end">10,716.40</text></g></g>
+            <g class="kq-r r3"><rect x="60" y="184" width="480" height="24"/><g class="kq-t kq-tr"><text x="66" y="201">04/09</text><text x="152" y="201">Alderwick Mutual</text><text x="264" y="201">Bank Service Charges</text><text x="462" y="201" text-anchor="end">12.00</text><text x="534" y="201" text-anchor="end">10,704.40</text></g></g>
+            <g class="kq-new"><rect x="60" y="210" width="480" height="24" fill="#e2efe3" stroke="#22845e"/><g class="kq-t kq-tn"><text x="66" y="227">04/17</text><text x="108" y="227">1048</text><text x="152" y="227">Fox &amp; Quill Press</text><text x="264" y="227">Office Supplies</text><text x="462" y="227" text-anchor="end">248.50</text><text x="534" y="227" text-anchor="end">10,455.90</text></g></g>
+          </g></g>
+
+          <!-- installer dialog -->
+          <g class="kw-setup">
+            <rect x="170" y="120" width="260" height="128" fill="#fff" stroke="#c9c9c9" filter="url(#kw-sh)"/>
+            <rect x="170" y="120" width="260" height="26" fill="#f3f3f3"/>
+            <text x="180" y="137" class="kq-t kw-tt">Klack Setup</text>
+            <path d="M412 129l8 8M420 129l-8 8" stroke="#3b4540" stroke-width="1.2"/>
+            <rect x="184" y="160" width="30" height="30" rx="4" fill="#104d3c"/><g transform="translate(188.2 164.2) scale(0.540)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/><path fill="#fcfbf6" d="M12 13h9v4h-9z"/><path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g>
+            <text x="226" y="172" class="kq-t kw-st"><tspan class="a">Installing Klack…</tspan><tspan class="b" x="226">Connecting to QuickBooks…</tspan></text>
+            <text x="226" y="188" class="kq-t kq-ps">Juniper &amp; Rye Bakehouse</text>
+            <rect x="184" y="204" width="232" height="8" fill="#e5e5e5"/><rect class="kw-bar" x="184" y="204" width="232" height="8" fill="#22845e"/>
+            <rect x="350" y="220" width="66" height="20" fill="#f3f3f3" stroke="#cfcfcf"/><text x="383" y="234" text-anchor="middle" class="kq-t kw-btn">Cancel</text>
+          </g>
+
+          <!-- taskbar -->
+          <rect x="52" y="360" width="496" height="28" fill="#eef1f3"/><line x1="52" y1="360" x2="548" y2="360" stroke="#d3d8db"/>
+          <rect x="222" y="366" width="16" height="16" rx="2" fill="#3a6ea5"/><rect x="244" y="366" width="16" height="16" rx="2" fill="#d9a93b"/>
+          <g class="kw-tbqb"><rect x="266" y="366" width="16" height="16" rx="2" fill="#2b3a34"/><path d="M270 370h8M270 374h8M270 378h5" stroke="#fff" stroke-width="1.2"/><rect x="266" y="385" width="16" height="2" fill="#22845e"/></g>
+          <text x="538" y="372" text-anchor="end" class="kq-t kw-clk">9:41 AM</text><text x="538" y="383" text-anchor="end" class="kq-t kw-clk">4/17/2026</text>
+
+          <!-- Klack in the system tray -->
+          <g transform="translate(468 374)">
+            <g class="kq-tray"><circle class="kq-spin" r="11"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#104d3c"/><g transform="translate(-5.0 -5.0) scale(0.252)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/><path fill="#fcfbf6" d="M12 13h9v4h-9z"/><path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g></g>
+            <circle class="kq-ping" r="9"/>
+          </g>
+
+          <!-- learning notification -->
+          <g class="kq-pill"><rect x="296" y="326" width="244" height="28" fill="#202426"/><text x="308" y="344" class="kq-t kq-pt"><tspan class="a">Klack · Learning the client’s books…</tspan><tspan class="b" x="308">Klack · ✓ Client history learned</tspan></text></g>
+
+          <!-- data from QuickBooks rows to the tray -->
+          <circle class="kq-dot d1" cx="520" cy="144" r="4"/><circle class="kq-dot d2" cx="520" cy="170" r="4"/><circle class="kq-dot d3" cx="520" cy="196" r="4"/>
+
+          <!-- step 1 notification: connected -->
+          <g class="kq-pop p0">
+            <rect x="310" y="250" width="230" height="102" fill="#fff" stroke="#c9d3cc" filter="url(#kw-sh)"/>
+            <rect x="322" y="262" width="18" height="18" rx="3" fill="#104d3c"/><g transform="translate(324.5 264.5) scale(0.324)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/><path fill="#fcfbf6" d="M12 13h9v4h-9z"/><path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g><text x="348" y="275" class="kq-t kq-pb">Klack</text>
+            <path d="M524 266l7 7M531 266l-7 7" stroke="#3b4540" stroke-width="1.1"/>
+            <circle cx="333" cy="306" r="10" fill="#22845e"/><path d="M328.5 306l3 3L338 302" fill="none" stroke="#fff" stroke-width="2.2"/>
+            <text x="350" y="303" class="kq-t kq-pb">Connected to QuickBooks</text>
+            <text x="350" y="318" class="kq-t kq-ps">Juniper &amp; Rye Bakehouse</text>
+            <text x="322" y="340" class="kq-t kq-ps">Klack now runs in your system tray.</text>
+          </g>
+
+          <!-- the paper check arrives -->
+          <g class="kq-paper"><image href="webp/check-photo.webp" x="160" y="140" width="280" height="130" preserveAspectRatio="xMidYMid meet"/></g>
+
+          <!-- step 3 flyout: processing -->
+          <g class="kq-pop p2">
+            <rect x="290" y="96" width="250" height="256" fill="#fff" stroke="#c9d3cc" filter="url(#kw-sh)"/>
+            <rect x="290" y="96" width="250" height="26" fill="#104d3c"/>
+            <g transform="translate(298 101) scale(.36)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/><path fill="#fcfbf6" d="M12 13h9v4h-9z"/><path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g><text x="318" y="113" class="kq-t kq-wt">Klack · Review check 1048</text>
+            <image href="webp/check.webp" x="302" y="130" width="226" height="99" preserveAspectRatio="xMidYMid meet"/>
+            <rect class="kq-hl" x="337" y="155" width="120" height="16" rx="2" fill="#ffd84a" fill-opacity=".45"/>
+            <text x="302" y="248" class="kq-t kq-pb">Fox &amp; Quill Press · $248.50</text>
+            <g class="kq-sug"><rect x="302" y="256" width="226" height="38" fill="#e2efe3" stroke="#22845e"/><text x="312" y="272" class="kq-t kq-sa">Office Supplies</text><text x="312" y="286" class="kq-t kq-ps">Suggested from 24 past entries</text></g>
+            <g class="kq-btns">
+              <rect x="302" y="304" width="62" height="34" fill="#fff" stroke="#bfc8c2"/><text x="333" y="325" text-anchor="middle" class="kq-t kq-bt">Edit</text>
+              <rect class="kq-ok" x="372" y="304" width="156" height="34" fill="#104d3c"/>
+              <text x="450" y="325" text-anchor="middle" class="kq-t kq-okt"><tspan class="a">Approve</tspan><tspan class="b" x="450">✓ Approved</tspan></text>
+            </g>
+          </g>
+          <circle class="kq-rip3" cx="450" cy="321" r="16"/>
+
+          <!-- the entry flies into QuickBooks -->
+          <g class="kq-fly"><rect x="400" y="363" width="136" height="22" rx="11" fill="#22845e"/><text x="468" y="378" text-anchor="middle" class="kq-t kq-ft">Office Supplies · 248.50</text></g>
+
+          <!-- done notification -->
+          <g class="kq-toast"><rect x="316" y="300" width="224" height="52" fill="#fff" stroke="#c9d3cc" filter="url(#kw-sh)"/><circle cx="336" cy="326" r="10" fill="#22845e"/><path d="M331.5 326l3 3L341 322" fill="none" stroke="#fff" stroke-width="2.2"/><text x="354" y="322" class="kq-t kq-pb">Written to QuickBooks</text><text x="354" y="338" class="kq-t kq-ps">Approved by you</text></g>
+
+          <!-- cursor -->
+          <g class="kq-cur"><path d="M0 0l15 11-6.5 1 3.6 7.2-2.8 1.4-3.6-7.3L0 18z" fill="#fff" stroke="#102f28" stroke-width="1.5" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+      <figcaption>Illustrative demo · Sample company file</figcaption>
+    </figure>
+    <ol class="kw-steps kh-guide" aria-label="Steps">
+      <li><button type="button" data-s="0" aria-pressed="true"><i>1</i><b>Install</b><span>Double-click Klack Setup. It connects to QuickBooks Desktop</span></button></li>
+      <li><button type="button" data-s="1" aria-pressed="false"><i>2</i><b>Learn</b><span>It reads the client’s books in the background</span></button></li>
+      <li><button type="button" data-s="2" aria-pressed="false"><i>3</i><b>Review</b><span>You check the suggestion and approve it</span></button></li>
+      <li><button type="button" data-s="3" aria-pressed="false"><i>4</i><b>Write</b><span>The entry lands in QuickBooks</span></button></li>
     </ol>
-    <div class="terms"><span>Fixed price, agreed before the build</span><span>NDA signed first</span><span>Your data stays in your accounts</span><span>Works with the software you already use</span></div>
   </div>
 </section>
-
-<section class="band alt" id="about">
-  <div class="wrap about">
-    <div>
-      <h2>Who is behind this</h2>
-      <p>I'm Tom Ktorza, founder of Klack, now based in New York City. For more than ten years I have built and fixed products and operations inside 30+ companies, as CTO, CEO and head of product. I have been building with AI since 2018.</p>
-      <p>Most of that work came down to the same thing: a team drowning in repetitive work, and a process that could run on its own. This offer is that, applied to the busiest months of an accounting firm.</p>
-      <p><a href="https://tom.klack.io">More about my work</a></p>
-    </div>
-    <div class="proof">
-      <div class="card"><b>20x faster audit files</b><p>For an energy group, signature-ready audit files generated automatically on 100+ leads a month. The growth was absorbed without hiring.</p></div>
-      <div class="card"><b>Beta live in 10 days</b><p>For an accounting software company: spec rewritten, architecture rebuilt, first users on the beta in ten days.</p></div>
-      <blockquote><p class="pull">"Klack helped bring my vision for the scorecard product to life."</p><p class="full">"In fall 2020, Klack built a PDF scorecard generation tool for Pioneer Intelligence, the marketing analytics company I founded. Working with developer David Gaitsgory, Tom Ktorza and Klack delivered scripts that took output from Pioneer's data system and automatically produced PDF scorecards, built to my designs, across three report tiers ranging from 2 to 16 pages. The tool launched at the end of 2020 and Pioneer used it in weekly production. Klack helped bring my vision for the scorecard product to life."</p><cite>Ben Walters, Founder, Pioneer Intelligence</cite></blockquote>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
+<!-- END KLACK WORKFLOW -->
+<section id="teams" class="pad kt">
   <div class="wrap">
-    <div class="sechead"><h2>Questions partners ask</h2><p>Short answers. The call is the place for the long ones.</p></div>
-    <div class="faq">
-      <div>
-        <details><summary>Will this replace people on my team?</summary><p>No. It takes the repetitive part of an open role, so the people you have can handle more clients. Review and judgment stay with them.</p></details>
-        <details><summary>What about client data and confidentiality?</summary><p>We sign an NDA before looking at anything. The workflows run in your own accounts and tools, and we only work on the files you choose to share.</p></details>
-        <details><summary>Which software do you work with?</summary><p>We start from what you already use: your email, your portal, your spreadsheets and your accounting or tax software. No new platform to adopt.</p></details>
-      </div>
-      <div>
-        <details><summary>How much does it cost?</summary><p>A fixed price for one role, agreed after the two days of mapping and before any build. No hourly billing, no surprise.</p></details>
-        <details><summary>Is it too late before this tax season?</summary><p>Two weeks of setup means a workflow started in December or early January is running before the peak.</p></details>
-        <details><summary>What if a task cannot be automated?</summary><p>We tell you on the first call, or at the latest after mapping. You only pay for the build if the scope makes sense.</p></details>
-      </div>
+    <div class="eyebrow">Beyond bank statements</div>
+    <h2>Bills, receipts, cards and 1099s. Already covered.</h2>
+    <div class="audiences">
+      <article><h3>Bills, receipts and cards</h3>
+        <p>A $108 invoice, a receipt and a card statement often describe one purchase. Klack matches them against the register and shows when the charge is already there, so nothing gets entered twice.</p>
+      </article>
+      <article><h3>1099s and ProSeries®</h3>
+        <p>Klack spots missing vendor details before 1099 season and carries reviewed balances into ProSeries tax software.</p>
+      </article>
     </div>
   </div>
 </section>
-
-<section class="band close">
+<section id="security" class="pad">
   <div class="wrap">
-    <div>
-      <h2>Hiring for busy season? Talk to us first.</h2>
-      <p>15 minutes, no slides. You leave knowing which tasks can come off that job description.</p>
+    <div class="eyebrow">Security</div>
+    <h2>Your data stays yours.</h2>
+    <div class="ks">
+      <div class="ks-node">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M19 33l-2 7h14l-2-7M14 40h20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M18 21l4 4 8-9" fill="none" stroke="#22845e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ks-n">01</span>
+        <h3>Your computer, with Klack installed</h3>
+        <p>Your QuickBooks company file stays on your computer. Nothing is posted until you approve it.</p>
+      </div>
+      <div class="ks-link" aria-hidden="true">
+        <i class="ks-wire"></i>
+        <span class="ks-lock"><svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="20.5" r="2" fill="#fff"/></svg></span>
+        <i class="ks-pkt a"></i><i class="ks-pkt b"></i>
+      </div>
+      <div class="ks-node">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="#22845e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ks-n">02</span>
+        <h3>SOC 2 Type 2 providers</h3>
+        <p>The reading is done by OpenAI or Anthropic, both audited SOC 2 Type 2.</p>
+      </div>
     </div>
-    <a class="btn" href="https://calendar.app.google/foh4vzQRrdMpk8wx8">Book 15 minutes</a>
+    <div class="provisions">
+      <div><h3>Provider policies and reports</h3>
+        <p><a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI data controls</a> · <a href="https://openai.com/security-and-privacy/">OpenAI SOC 2 Type 2</a></p>
+        <p><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic retention</a> · <a href="https://trust.anthropic.com/updates">Anthropic SOC 2 Type 2</a></p>
+      </div>
+    </div>
   </div>
 </section>
-
-<footer class="band">
-  <span>Klack · New York City and Paris</span>
-  <span><a href="mailto:tom@klack.io">tom@klack.io</a> · <a href="https://tom.klack.io">tom.klack.io</a></span>
-</footer>
-</body></html>
+<section id="pricing" class="pad">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Up and running before tax season.</h2>
+    <p class="lead">This is our opening price. We want firms live and saving time before the season starts, so we keep it simple: one price, unlimited use, and we handle the setup.</p>
+    <div class="kp">
+      <div class="kp-card">
+        <span class="kp-flag"><i></i>Limited-time offer · Setup and onboarding free</span>
+        <div class="kp-price"><small>From</small><b>$999</b><span>/ month</span></div>
+        <p class="kp-unl">One price for the whole firm. 100% predictable.</p>
+        <ul>
+          <li>Every user, every office of your firm</li>
+          <li>Every client file, unlimited use</li>
+          <li>No hidden fees, no usage charges, no higher tier</li>
+          <li>Your price is locked. It won’t go up.</li>
+          <li>Installed next to QuickBooks Desktop, team onboarding included</li>
+          <li>Support during tax season</li>
+        </ul>
+        <div class="kp-cta"><a class="button" href="https://calendar.app.google/foh4vzQRrdMpk8wx8" target="_blank" rel="noopener">Book a 20-minute demo <span aria-hidden="true">↗</span></a><a class="button outline" href="tel:+13472429869">Call +1 (347) 242-9869</a></div>
+      </div>
+      <div class="kp-time">
+        <div class="kp-big">&lt; 1 week</div>
+        <p>From the first call to your team posting real entries.</p>
+        <ol>
+          <li><b>Day 1</b> Demo on your own statements</li>
+          <li><b>Days 2–3</b> Install on your PCs and connect QuickBooks Desktop</li>
+          <li><b>Days 4–5</b> Onboard your team on live client files</li>
+        </ol>
+      </div>
+    </div>
+    <p class="fine">Prices in USD before tax. Unlimited use is subject to the fair use policy in our <a href="terms.html">terms</a>.</p>
+  </div>
+</section>
+<section id="faq" class="pad">
+  <div class="wrap split">
+    <div><div class="eyebrow">FAQ</div><h2>Before you try it</h2></div>
+    <div>
+      <details><summary>Can I use scanned bank statements?</summary><p>Yes. The demo uses a scanned statement and a handwritten check. When a line is hard to read, compare the image with the suggested amount or ask the client for a clearer copy.</p></details>
+      <details><summary>How does Klack suggest an account?</summary><p>It looks at how the current client recorded that payee in QuickBooks. If two accounts fit, you can compare past choices, read the memo and select the right account.</p></details>
+      <details><summary>What if the statement doesn’t balance?</summary><p>Review the opening balance, missing pages and any amount that disagrees with the bank’s totals. Resolve the difference before writing the month.</p></details>
+      <details><summary>What gets written to QuickBooks?</summary><p>Only bank entries you accept. Even lines marked Proven need approval. Check existing entries before you click Write. Klack doesn’t move money.</p></details>
+      <details><summary>Can I undo a batch?</summary><p>Use Undo only for unchanged additions from that batch. If anything was edited, paid or reconciled, or the result is uncertain, stop and review the register before correcting it.</p></details>
+      <details><summary>Which QuickBooks version has been tested?</summary><p>QuickBooks Desktop on Windows, one company file at a time. Bring your edition and version to the demo and we’ll check your setup.</p></details>
+      <details><summary>What will leave the firm’s computer?</summary><p>Only the pages you send for reading. They pass through Klack, encrypted, to a SOC 2 Type 2 AI provider. Your company file stays on your computer. See the <a href="#security">data flow and retention policies</a>.</p></details>
+      <details><summary>Is it really unlimited?</summary><p>Yes. One monthly price covers every user, every office and every client file of your firm. No per-page, per-company or usage fees, no higher tier, and your price won’t go up. Unlimited use is subject to the fair use policy in our <a href="terms.html">terms</a>.</p></details>
+      <details><summary>How long does setup take?</summary><p>Less than a week. We install Klack on your PCs, connect it to QuickBooks Desktop and onboard your team. Setup and onboarding are free for a limited time.</p></details>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <h2>Bring your toughest write-up question.</h2>
+    <p>In 20 minutes, see how a firm can review a scanned statement, resolve a $5 difference and check a handwritten payment. We’ll use sample data only.</p>
+    <div class="actions">
+      <a class="button" href="https://calendar.app.google/foh4vzQRrdMpk8wx8" target="_blank" rel="noopener">Book a 20-minute demo <span aria-hidden="true">↗</span></a>
+      <a class="button outline" href="tel:+13472429869">Call us · +1 (347) 242-9869</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="bar"><img src="assets/logo-dark.svg" alt="Klack" width="102" height="34"><a href="#top">Back to top ↑</a></div>
+  <p>© 2026 Klack · <a href="legal.html">Legal notice</a> · <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms of use</a></p>
+  <p>Klack is not affiliated with or endorsed by Intuit Inc. Intuit®, QuickBooks and ProSeries are registered trademarks of Intuit Inc.</p>
+</div></footer>
+</body>
+</html>

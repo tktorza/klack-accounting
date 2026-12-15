@@ -1,0 +1,180 @@
+/* How it works, version B: Klack lives in the menu bar, QuickBooks keeps the focus */
+.kq{margin:0 auto;max-width:640px;min-width:0}
+.kq .kh-stage{display:block;height:auto}
+.kq-svg{display:block;width:100%;height:auto}
+.kq figcaption{text-align:center;font-size:13px;color:#50655d;margin-top:8px}
+.kq-t{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:#102f28}
+.kq-wt{fill:#fff;font-size:11.5px;font-weight:700}
+.kq-wt2{fill:#fff;font-size:10px;opacity:.75}
+.kq-h{font-size:13px;font-weight:700}
+.kq-th text{font-size:9.5px;fill:#7a8a80;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kq-tr text{font-size:12px;fill:#24362e}
+.kq-tn text{font-size:12px;fill:#104d3c;font-weight:700}
+.kq-mb{font-size:10px;fill:#50655d}
+.kq-pt{font-size:10.5px;font-weight:600;fill:#fff}
+.kq-pb{font-size:12px;font-weight:700}
+.kq-ps{font-size:10.5px;fill:#50655d}
+.kq-sa{font-size:12px;font-weight:700;fill:#104d3c}
+.kq-tt{font-size:12px;font-weight:700;fill:#fff}
+.kq-ft{font-size:10.5px;font-weight:700;fill:#fff}
+.kq-r rect{fill:transparent}
+.kq-spin{fill:none;stroke:#22845e;stroke-width:2;stroke-dasharray:4 4;opacity:0}
+.kq-ping{fill:none;stroke:#22845e;stroke-width:2;opacity:0}
+.kq-dot{fill:#22845e}
+.kq :is(.kq-tray,.kq-spin,.kq-ping,.kq-paper,.kq-sug,.kq-hl,.kq-qbo){transform-box:fill-box;transform-origin:center}
+.kq .kq-pop{transform-box:fill-box;transform-origin:100% 0}
+.kq .kq-hl{transform-origin:left center}
+
+/* hidden until their moment */
+.kq :is(.kq-qbo,.kq-tray,.kq-pill,.kq-dot,.kq-pop,.kq-paper,.kq-fly,.kq-new,.kq-toast,.kq-cur,.kq-hl,.kq-sug){opacity:0}
+.kq .kq-pill .b{opacity:0}
+
+/* step 1: QuickBooks open, Klack appears in the menu bar, quick look, closes */
+.kh-p0 .kq-qbo{animation:kq-rise .6s ease both}
+.kh-p0 .kq-tray{animation:kq-popin .45s 1.3s cubic-bezier(.2,.9,.3,1.4) both}
+.kh-p0 .kq-ping{animation:kq-ping .7s 1.6s ease-out forwards,kq-ping .6s 2.55s ease-out}
+.kh-p0 .kq-cur{animation:kq-cur 1.7s 1.1s ease both}
+.kh-p0 .kq-pop.p0{animation:kq-pop 2.2s 2.6s ease both}
+.kh-p0 .kq-qb{animation:kq-b0 5.6s linear both}
+
+/* steps 2 and 3: QuickBooks and the tray stay */
+:is(.kh-p1,.kh-p2) :is(.kq-qbo,.kq-tray){opacity:1}
+:is(.kh-p1,.kh-p2) .kq-spin{opacity:1;animation:kq-rot 2.4s linear infinite}
+
+/* step 2: learns in the background, QuickBooks stays sharp */
+.kh-p1 .kq-pill{animation:kq-fade .35s .2s both}
+.kh-p1 .kq-pill .a{animation:kq-out .2s 3.8s forwards}
+.kh-p1 .kq-pill .b{animation:kq-fade .3s 3.9s forwards}
+.kh-p1 .kq-r.r1 rect{animation:kq-row 1s .6s both}
+.kh-p1 .kq-r.r2 rect{animation:kq-row 1s 1.6s both}
+.kh-p1 .kq-r.r3 rect{animation:kq-row 1s 2.6s both}
+.kh-p1 .kq-dot.d1{animation:kq-d1 .9s .7s ease-in both}
+.kh-p1 .kq-dot.d2{animation:kq-d2 .9s 1.7s ease-in both}
+.kh-p1 .kq-dot.d3{animation:kq-d3 .9s 2.7s ease-in both}
+
+/* step 3: a check arrives, Klack takes a quick look, the entry lands in QuickBooks */
+.kh-p2 .kq-qb{animation:kq-b2 7.2s linear both}
+.kh-p2 .kq-paper{animation:kq-paper 2s .2s ease both}
+.kh-p2 .kq-ping{animation:kq-ping .7s 2s ease-out forwards}
+.kh-p2 .kq-pop.p2{animation:kq-pop 2.3s 2.1s ease both}
+.kh-p2 .kq-hl{animation:kq-mark .5s 2.6s both}
+.kh-p2 .kq-sug{animation:kq-pop2 .4s 3s cubic-bezier(.2,.9,.3,1.3) both}
+.kh-p2 .kq-fly{animation:kq-fly .9s 4.35s ease-in-out both}
+.kh-p2 .kq-new{animation:kq-fade .4s 5.1s both}
+.kh-p2 .kq-toast{animation:kq-toast 1.9s 5.4s ease both}
+
+@keyframes kq-fade{from{opacity:0}to{opacity:1}}
+@keyframes kq-out{to{opacity:0}}
+@keyframes kq-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kq-popin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes kq-ping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes kq-rot{to{transform:rotate(360deg)}}
+@keyframes kq-cur{0%{opacity:0;transform:translate(420px,300px)}15%{opacity:1;transform:translate(420px,300px)}75%{opacity:1;transform:translate(468px,36px)}90%{opacity:1;transform:translate(468px,36px)}100%{opacity:0;transform:translate(468px,36px)}}
+@keyframes kq-pop{0%{opacity:0;transform:scale(.55)}12%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.6)}}
+@keyframes kq-pop2{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes kq-mark{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes kq-b0{0%,46%{filter:none;opacity:1}52%,80%{filter:blur(2.5px);opacity:.5}88%,100%{filter:none;opacity:1}}
+@keyframes kq-b2{0%,2%{filter:none;opacity:1}8%,58%{filter:blur(2.5px);opacity:.5}64%,100%{filter:none;opacity:1}}
+@keyframes kq-row{0%{fill:transparent}30%,70%{fill:#e3efe4}100%{fill:transparent}}
+@keyframes kq-d1{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-50px,-119px)}}
+@keyframes kq-d2{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-50px,-147px)}}
+@keyframes kq-d3{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-50px,-175px)}}
+@keyframes kq-paper{0%{opacity:0;transform:translateY(30px) scale(.9)}20%{opacity:1;transform:none}62%{opacity:1;transform:none}100%{opacity:0;transform:translate(170px,-171px) scale(.08)}}
+@keyframes kq-fly{0%{opacity:0;transform:none}15%{opacity:1;transform:none}85%{opacity:1;transform:translate(-170px,202px)}100%{opacity:0;transform:translate(-170px,202px)}}
+@keyframes kq-toast{0%{opacity:0;transform:translateY(8px)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.kq *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* ===== Windows version (kw2) ===== */
+.kw2 .kw-dl{font-size:11px;font-weight:600;fill:#102f28}
+.kw2 .kw-tt{font-size:11px;fill:#1b1f1d}
+.kw2 .kw-menu{font-size:10px;fill:#3b4540}
+.kw2 .kw-st{font-size:11.5px;font-weight:700}
+.kw2 .kw-btn{font-size:10px;fill:#555}
+.kw2 .kw-clk{font-size:8.5px;fill:#2b3a34}
+.kw2 .kq-pt{font-size:10.5px;fill:#fff}
+.kw2 .kw-rip{fill:none;stroke:#22845e;stroke-width:2.5;opacity:0}
+.kw2 :is(.kw-dicon,.kw-rip,.kw-setup){transform-box:fill-box;transform-origin:center}
+.kw2 .kw-bar{transform-box:fill-box;transform-origin:left center}
+.kw2 .kq-pop,.kw2 .kq-toast{transform-origin:100% 100%}
+.kw2 :is(.kw-dicon,.kw-setup,.kw-tbqb){opacity:0}
+.kw2 .kw-st .b{opacity:0}
+
+/* step 1: desktop icon, double-click, setup, QuickBooks opens, tray notification */
+.kw2.kq .kh-p0 .kw-dicon{animation:kw-icon 4.2s .2s both}
+.kw2.kq .kh-p0 .kq-cur{animation:kw-cur 1.6s .7s ease both}
+.kw2.kq .kh-p0 .kw-rip.r1{animation:kq-ping .45s 1.95s ease-out forwards}
+.kw2.kq .kh-p0 .kw-rip.r2{animation:kq-ping .45s 2.2s ease-out forwards}
+.kw2.kq .kh-p0 .kw-setup{animation:kw-setup 2.2s 2.4s ease both}
+.kw2.kq .kh-p0 .kw-bar{animation:kw-bar 1.7s 2.6s ease-in-out both}
+.kw2.kq .kh-p0 .kw-st .a{animation:kq-out .15s 3.6s forwards}
+.kw2.kq .kh-p0 .kw-st .b{animation:kq-fade .2s 3.7s forwards}
+.kw2.kq .kh-p0 .kq-qbo{animation:kq-rise .5s 4.6s ease both}
+.kw2.kq .kh-p0 .kw-tbqb{animation:kq-fade .3s 4.6s both}
+.kw2.kq .kh-p0 .kq-tray{animation:kq-popin .45s 4.9s cubic-bezier(.2,.9,.3,1.4) both}
+.kw2.kq .kh-p0 .kq-ping{animation:kq-ping .7s 5.1s ease-out forwards}
+.kw2.kq .kh-p0 .kq-pop.p0{animation:kq-pop 2.2s 5.3s ease both}
+.kw2.kq .kh-p0 .kq-qb{animation:kw-b0 7.8s linear both}
+:is(.kh-p1,.kh-p2) .kw-tbqb{opacity:1}
+
+/* step 2/3 targets for the tray at the bottom right */
+.kw2.kq .kh-p1 .kq-dot.d1{animation:kw-d1 .9s .7s ease-in both}
+.kw2.kq .kh-p1 .kq-dot.d2{animation:kw-d2 .9s 1.7s ease-in both}
+.kw2.kq .kh-p1 .kq-dot.d3{animation:kw-d3 .9s 2.7s ease-in both}
+.kw2.kq .kh-p2 .kq-paper{animation:kw-paper 2s .2s ease both}
+.kw2.kq .kh-p2 .kq-fly{animation:kw-fly .9s 4.35s ease-in-out both}
+.kw2.kq .kh-p2 .kq-toast{animation:kq-toast 1.9s 5.4s ease both}
+
+@keyframes kw-icon{0%{opacity:0;transform:scale(.6)}8%{opacity:1;transform:none}44%{transform:none}48%{transform:scale(.92)}52%{transform:none}88%{opacity:1}100%{opacity:0}}
+@keyframes kw-cur{0%{opacity:0;transform:translate(430px,300px)}15%{opacity:1;transform:translate(430px,300px)}80%{opacity:1;transform:translate(300px,176px)}92%{opacity:1;transform:translate(300px,176px)}100%{opacity:0;transform:translate(300px,176px)}}
+@keyframes kw-setup{0%{opacity:0;transform:scale(.94)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:scale(.97)}}
+@keyframes kw-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kw-b0{0%,68%{filter:none;opacity:1}72%,88%{filter:blur(2.5px);opacity:.55}93%,100%{filter:none;opacity:1}}
+@keyframes kw-d1{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-52px,230px)}}
+@keyframes kw-d2{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-52px,204px)}}
+@keyframes kw-d3{0%{opacity:0;transform:none}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(-52px,178px)}}
+@keyframes kw-paper{0%{opacity:0;transform:translateY(30px) scale(.9)}20%{opacity:1;transform:none}62%{opacity:1;transform:none}100%{opacity:0;transform:translate(168px,169px) scale(.08)}}
+@keyframes kw-fly{0%{opacity:0;transform:none}15%{opacity:1;transform:none}85%{opacity:1;transform:translate(-168px,-152px)}100%{opacity:0;transform:translate(-168px,-152px)}}
+.kl figure.kq{margin:0 auto}
+.kw2 .kq-tr text,.kw2 .kq-tn text{font-size:10.5px}
+.kw2 .kw-menu{font-size:9px}
+.kw2 .kw-reg{font-size:10px;fill:#7a8a80}
+.kw2 .kq-ft{font-size:9.5px}
+
+/* ===== Review step (B): 4 phases Install, Learn, Review, Write ===== */
+.kw2 .kq-bt{font-size:11px;fill:#3b4540}
+.kw2 .kq-okt{font-size:11.5px;font-weight:700;fill:#fff}
+.kw2 .kq-okt .b{opacity:0}
+.kw2 .kq-rip3{fill:none;stroke:#22845e;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.kw2 .kq-btns{opacity:0}
+:is(.kh-p3) :is(.kq-qbo,.kq-tray,.kw-tbqb){opacity:1}
+.kh-p3 .kq-spin{opacity:1;animation:kq-rot 2.4s linear infinite}
+
+/* Review */
+.kw2.kq .kh-p2 .kq-qb{animation:kw-b2 5.6s linear both}
+.kw2.kq .kh-p2 .kq-pop.p2{animation:kq-popin2 .35s 2.1s ease both}
+.kw2.kq .kh-p2 .kq-btns{animation:kq-fade .3s 3.2s both}
+.kw2.kq .kh-p2 .kq-cur{animation:kw-cur2 1.4s 3.4s ease both}
+.kw2.kq .kh-p2 .kq-rip3{animation:kq-ping .5s 4.55s ease-out forwards}
+.kw2.kq .kh-p2 .kq-ok{animation:kw-okfill .3s 4.6s forwards}
+.kw2.kq .kh-p2 .kq-okt .a{animation:kq-out .1s 4.6s forwards}
+.kw2.kq .kh-p2 .kq-okt .b{animation:kq-fade .2s 4.65s forwards}
+.kw2.kq .kh-p2 .kq-fly,.kw2.kq .kh-p2 .kq-new,.kw2.kq .kh-p2 .kq-toast{animation:none;opacity:0}
+
+/* Write */
+.kw2.kq .kh-p3 .kq-qb{animation:kw-unblur .5s .3s both}
+.kw2.kq .kh-p3 .kq-pop.p2{animation:kw-close .35s both}
+.kw2.kq .kh-p3 .kq-pop.p2 .kq-btns{opacity:1}
+.kw2.kq .kh-p3 .kq-pop.p2 .kq-ok{fill:#22845e}
+.kw2.kq .kh-p3 .kq-okt .a{opacity:0}
+.kw2.kq .kh-p3 .kq-okt .b{opacity:1}
+.kw2.kq .kh-p3 :is(.kq-hl,.kq-sug){opacity:1}
+.kw2.kq .kh-p3 .kq-fly{animation:kw-fly .9s .35s ease-in-out both}
+.kw2.kq .kh-p3 .kq-new{animation:kq-fade .4s 1.1s both}
+.kw2.kq .kh-p3 .kq-toast{animation:kq-toast 2.4s 1.4s ease both}
+
+@keyframes kq-popin2{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes kw-close{from{opacity:1;transform:none}to{opacity:0;transform:scale(.6)}}
+@keyframes kw-b2{0%,2%{filter:none;opacity:1}8%,100%{filter:blur(2.5px);opacity:.5}}
+@keyframes kw-unblur{from{filter:blur(2.5px);opacity:.5}to{filter:none;opacity:1}}
+@keyframes kw-okfill{to{fill:#22845e}}
+@keyframes kw-cur2{0%{opacity:0;transform:translate(200px,300px)}15%{opacity:1;transform:translate(200px,300px)}80%{opacity:1;transform:translate(452px,322px)}100%{opacity:1;transform:translate(452px,322px)}}

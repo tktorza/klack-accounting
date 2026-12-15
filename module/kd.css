@@ -1,0 +1,82 @@
+/* How it works v4: icon, double-click, QuickBooks left + Klack window right */
+.kd .kd-il{font-size:12px;font-weight:600;fill:#102f28}
+.kd .kd-wt{fill:#fff;font-size:11.5px;font-weight:700}
+.kd .kd-wt2{fill:#fff;font-size:10px;opacity:.75}
+.kd .kd-th text{font-size:9px;fill:#7a8a80;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kd .kd-tr text{font-size:11px;fill:#24362e}
+.kd .kd-tn text{font-size:11px;fill:#104d3c;font-weight:700}
+.kd .kd-big{font-size:14px;font-weight:700}
+.kd .kd-sm{font-size:11px;fill:#50655d}
+.kd .kd-lp{font-size:11.5px;font-weight:700}
+.kd .kd-la{font-size:11px;font-weight:600;fill:#22845e}
+.kd .kd-la2{font-size:11px;font-weight:600;fill:#a8781c}
+.kd .kd-done{font-size:12.5px;font-weight:700;fill:#22845e}
+.kd .kd-flyt{font-size:11px;font-weight:700;fill:#fff}
+.kd .kd-q rect{fill:transparent}
+.kd .kd-rip{fill:none;stroke:#22845e;stroke-width:2.5}
+.kd .kd-dot{fill:#22845e}
+.kd :is(.kd-icon,.kd-rip,.kd-kw,.kd-check,.kd-hl,.kd-prog,.kd-sug,.kd-fly){transform-box:fill-box;transform-origin:center}
+.kd .kd-prog,.kd .kd-hl{transform-origin:left center}
+
+/* hidden until their moment */
+.kd :is(.kd-icon,.kd-rip,.kd-qb,.kd-kw,.kd-c0,.kd-c1,.kd-c2,.kd-l,.kd-new,.kd-done,.kd-dot,.kd-fly,.kd-cur,.kd-sug,.kd-hl,.kd-check){opacity:0}
+
+/* step 1: icon appears, double-click, windows open */
+.kh-p0 .kd-icon{animation:kd-icon 2.3s .3s both}
+.kh-p0 .kd-cur{animation:kd-cur 2.3s .4s both}
+.kh-p0 .kd-rip.r1{animation:kd-rip .45s 1.75s both}
+.kh-p0 .kd-rip.r2{animation:kd-rip .45s 2s both}
+.kh-p0 .kd-qb{animation:kd-left .6s 2.5s ease both}
+.kh-p0 .kd-kw{animation:kd-open .6s 2.55s cubic-bezier(.2,.8,.3,1) both}
+.kh-p0 .kd-c0{animation:kd-fade .4s 3.3s both}
+
+/* windows stay open afterwards */
+:is(.kh-p1,.kh-p2) :is(.kd-qb,.kd-kw){opacity:1}
+
+/* step 2: Klack reads QuickBooks */
+.kh-p1 .kd-c1{animation:kd-fade .35s both}
+.kh-p1 .kd-prog{opacity:1;animation:kd-grow 3.8s .2s linear both}
+.kh-p1 .kd-l.l1{animation:kd-slide .4s .9s both}
+.kh-p1 .kd-l.l2{animation:kd-slide .4s 1.8s both}
+.kh-p1 .kd-l.l3{animation:kd-slide .4s 2.7s both}
+.kh-p1 .kd-l.l4{animation:kd-slide .4s 3.6s both}
+.kh-p1 .kd-q.q1 rect{animation:kd-row .9s .5s both}
+.kh-p1 .kd-q.q2 rect{animation:kd-row .9s 1.4s both}
+.kh-p1 .kd-q.q3 rect{animation:kd-row .9s 2.3s both}
+.kh-p1 .kd-dot.d1{animation:kd-dot .9s .5s both}
+.kh-p1 .kd-dot.d2{animation:kd-dot .9s 1.4s both}
+.kh-p1 .kd-dot.d3{animation:kd-dot .9s 2.3s both}
+
+/* step 3: Klack processes a check, writes back */
+.kh-p2 .kd-c2{animation:kd-fade .35s both}
+.kh-p2 .kd-check{animation:kd-rise .5s .3s both}
+.kh-p2 .kd-hl{animation:kd-mark .5s 1s both}
+.kh-p2 .kd-sug{animation:kd-pop .45s 1.7s cubic-bezier(.2,.9,.3,1.3) both}
+.kh-p2 .kd-fly{animation:kd-fly 1s 2.7s ease-in-out both}
+.kh-p2 .kd-new{animation:kd-fade .4s 3.55s both}
+.kh-p2 .kd-done{animation:kd-fade .4s 3.9s both}
+
+@keyframes kd-fade{from{opacity:0}to{opacity:1}}
+@keyframes kd-icon{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:scale(1)}62%{transform:scale(1)}68%{transform:scale(.92)}74%{transform:scale(1)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes kd-cur{0%{opacity:0;transform:translate(600px,280px)}12%{opacity:1;transform:translate(600px,280px)}55%{transform:translate(404px,152px)}88%{opacity:1;transform:translate(404px,152px)}100%{opacity:0;transform:translate(404px,152px)}}
+@keyframes kd-rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes kd-left{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes kd-open{from{opacity:0;transform:translate(-190px,-20px) scale(.18)}to{opacity:1;transform:none}}
+@keyframes kd-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes kd-slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes kd-row{0%{fill:transparent}30%,70%{fill:#e3efe4}100%{fill:transparent}}
+@keyframes kd-dot{0%{opacity:0;transform:translateX(0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(56px)}}
+@keyframes kd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes kd-mark{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes kd-pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes kd-fly{0%{opacity:0;transform:none}15%{opacity:1;transform:none}85%{opacity:1;transform:translate(-425px,-79px) scale(.9)}100%{opacity:0;transform:translate(-425px,-79px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.kd *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* Version B: Klack on top of a dimmed QuickBooks */
+.kd2 .kh-p0 .kd-qb{animation:kd-left .6s 2.5s ease both,kd-dim .5s 3.2s ease forwards}
+.kd2 .kh-p1 .kd-qb{opacity:.5}
+.kd2 .kh-p2 .kd-qb{opacity:.5;animation:kd-bright .5s 3.4s ease forwards}
+.kd2 .kh-p1 .kd-q rect{opacity:1}
+.kd2 .kh-p2 .kd-fly{animation:kd-fly2 1s 2.7s ease-in-out both}
+@keyframes kd-dim{to{opacity:.5}}
+@keyframes kd-bright{to{opacity:1}}
+@keyframes kd-fly2{0%{opacity:0;transform:none}15%{opacity:1;transform:none}85%{opacity:1;transform:translate(-434px,-96px) scale(.9)}100%{opacity:0;transform:translate(-434px,-96px) scale(.9)}}

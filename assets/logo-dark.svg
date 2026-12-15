@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 44" width="132" height="44" role="img" aria-label="Klack">
+<g transform="translate(0 2)"><path fill="#fcfbf6" d="M3 3h24l8 8v2l-5 5V13h-6V8H8v24h11l5 5H3z"/>
+ <path fill="#fcfbf6" d="M12 13h9v4h-9z"/>
+ <path fill="#91eac4" d="M11 24l4-4 7 7L36 13l4 4-18 18z"/></g>
+<text x="47" y="34" font-family="Georgia,Times New Roman,serif" fill="#fcfbf6" font-size="35" font-weight="bold" letter-spacing="-1.7" textLength="83" lengthAdjust="spacingAndGlyphs">Klack</text>
+</svg>
